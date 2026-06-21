@@ -1,0 +1,9 @@
+{
+  "name": "small-agent-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small Agent Desktop UI — Tauri v2",
+  "scripts": {
+    "tauri": "tauri"
+  }
+}

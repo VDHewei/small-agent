@@ -1,0 +1,39 @@
+# ──────────────────────────────────────────────────────────────
+# Ollama 推理后端（备选配置）
+# ──────────────────────────────────────────────────────────────
+# 如需切换回 Ollama，运行：
+#   docker compose -f docker-compose.ollama.yaml up -d
+#
+# 注意：Ollama 的多模态支持有限，推荐使用主配置中的 vLLM。
+# ──────────────────────────────────────────────────────────────
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: agent-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./docker/ollama-entrypoint.sh:/entrypoint.sh:ro
+    environment:
+      OLLAMA_MODELS: ${OLLAMA_MODELS:-qwen2.5:0.5b deepseek-r1:7b}
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  ollama_data:
+    name: agent-ollama-data

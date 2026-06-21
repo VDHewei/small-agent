@@ -1,0 +1,13 @@
+/target
+.codegraph/
+plans/
+reasonix.toml
+skills/desktop-tauri/node_modules/
+desktop-tauri/.vite/
+desktop-tauri/src-tauri/target/
+desktop-tauri/src-tauri/icons/
+nul
+.skill_registry/
+.docker/
+.vscode/
+.idea/

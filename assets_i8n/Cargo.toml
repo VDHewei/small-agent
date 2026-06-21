@@ -1,0 +1,7 @@
+[package]
+name = "assets_i8n"
+version.workspace = true
+edition.workspace = true
+description = "Internationalization support for small-agent — English, Simplified Chinese, Traditional Chinese"
+license.workspace = true
+authors.workspace = true

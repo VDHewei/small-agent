@@ -1,0 +1,12 @@
+{
+  "identifier": "default",
+  "description": "默认权限配置 — Small Agent 桌面应用",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "dialog:default",
+    "notification:default",
+    "clipboard-manager:default"
+  ]
+}

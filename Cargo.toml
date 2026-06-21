@@ -1,0 +1,92 @@
+[workspace]
+members = [
+    "assets_i8n",
+    "desktop-tauri/src-tauri",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["small-agent contributors"]
+
+[package]
+name = "small-agent"
+version.workspace = true
+edition.workspace = true
+description = "智能系统集成 AI Agent — 支持多租户、多语言沙箱、Chat/Expert 双模式"
+license.workspace = true
+authors.workspace = true
+
+[features]
+default = ["lua"]
+lua = ["dep:mlua"]          # Lua 沙箱支持
+python = ["dep:pyo3"]       # Python 沙箱支持 (feature-gated, 需系统安装 Python3 开发头文件)
+javascript = ["dep:rquickjs"]  # JavaScript 沙箱支持 (QuickJS 引擎, ~400KB) [✔️ 已确认]
+llm = []                    # LLM 集成支持 (通过 Rig Agent 调用大模型)
+llm-voice = ["llm", "dep:whisper-rs"]   # 语音输入支持
+llm-vision = ["llm", "dep:base64", "dep:image"]  # 图片/OCR 输入支持
+
+[dependencies]
+# === 国际化 ===
+assets_i8n = { path = "assets_i8n" }
+
+# === Agent 框架 ===
+rig = "0.39"
+
+# === HTTP/WS 服务层 ===
+axum = { version = "0.8", features = ["ws", "json"] }
+tower-http = { version = "0.7", features = ["cors", "trace", "fs"] }
+tower = { version = "0.5", features = ["util"] }
+
+# === CLI 入口 ===
+clap = { version = "4.6", features = ["derive", "env"] }
+
+# === 异步运行时 ===
+tokio = { version = "1.52", features = ["full"] }
+futures-util = "0.3"
+
+# === 序列化 ===
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# === 错误处理 ===
+anyhow = "1.0"
+thiserror = "2"
+async-trait = "0.1"
+
+# === 日志追踪 ===
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# === HTTP 客户端 (用于 Swagger 加载 + LLM 健康检查) ===
+reqwest = { version = "0.12", features = ["json"] }
+
+# === 工具库 ===
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+glob = "0.3"
+
+# === Lua 沙箱 (默认启用) ===
+mlua = { version = "0.12.0-rc.2", features = ["lua54", "send", "async", "serde", "vendored"], optional = true }
+
+# === Python 沙箱 (可选) ===
+pyo3 = { version = "0.23", features = ["auto-initialize"], optional = true }
+
+# === JavaScript 沙箱 (QuickJS, 可选) ===
+rquickjs = { version = "0.6", features = ["parallel"], optional = true }
+
+# === LLM 多模态依赖 (可选) ===
+whisper-rs = { version = "0.13", optional = true }
+base64 = { version = "0.22", optional = true }
+image = { version = "0.25", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Agent — 智能系统集成 AI Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- ========== 左侧栏：会话列表 ========== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="logo">✦ Small Agent</h2>
+        <button id="btn-new-chat" class="btn-icon" title="新会话">＋</button>
+      </div>
+      <div id="session-list" class="session-list">
+        <!-- 动态渲染 -->
+      </div>
+      <div class="sidebar-footer">
+        <span id="connection-status" class="status-dot disconnected" title="连接状态"></span>
+        <span class="version">v0.1.0</span>
+      </div>
+    </aside>
+
+    <!-- ========== 主聊天区域 ========== -->
+    <main id="main-area" class="main-area">
+      <!-- 顶部模式切换栏 -->
+      <header class="chat-header">
+        <div class="mode-switch">
+          <button id="mode-chat" class="mode-btn active" data-mode="chat">💬 Chat</button>
+          <button id="mode-expert" class="mode-btn" data-mode="expert">🔧 Expert</button>
+        </div>
+        <div class="header-actions">
+          <button id="btn-toggle-skills" class="btn-icon" title="技能面板">📋</button>
+          <button id="btn-toggle-theme" class="btn-icon" title="切换主题">🌙</button>
+        </div>
+      </header>
+
+      <!-- 消息容器 -->
+      <div id="messages" class="messages">
+        <!-- 欢迎消息由 JS 动态渲染 -->
+      </div>
+
+      <!-- 输入区域 -->
+      <footer class="input-area">
+        <div class="input-wrapper">
+          <div id="cmd-hint" class="cmd-hint hidden"></div>
+          <textarea id="message-input"
+                    class="message-input"
+                    rows="1"
+                    placeholder="输入消息... (/chat  /expert  /help  /exit)"
+                    autofocus></textarea>
+          <button id="btn-send" class="btn-send" disabled>↵</button>
+        </div>
+        <div class="input-footer">
+          <span id="mode-indicator" class="mode-indicator">Chat 模式</span>
+          <span id="typing-indicator" class="typing-indicator hidden">Agent 正在输入...</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ========== 右侧栏：技能面板 ========== -->
+    <aside id="skills-panel" class="skills-panel hidden">
+      <div class="skills-header">
+        <h3>📋 技能列表</h3>
+        <button id="btn-close-skills" class="btn-icon">✕</button>
+      </div>
+      <div class="skills-search">
+        <input type="text" id="skills-search-input" placeholder="搜索技能..." />
+      </div>
+      <div id="skills-list" class="skills-list">
+        <div class="loading">加载中...</div>
+      </div>
+      <div class="skills-footer">
+        <button id="btn-refresh-skills" class="btn-sm">🔄 刷新</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
